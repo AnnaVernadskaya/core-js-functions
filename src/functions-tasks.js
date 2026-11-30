@@ -109,7 +109,7 @@ function memoize(func) {
   let result;
   let isCached = false;
 
-  return function () {
+  return () => {
     if (!isCached) {
       result = func();
       isCached = true;
@@ -180,7 +180,7 @@ function logger(/* func, logFunc */) {
  *   partialUsingArguments(fn, 'a','b','c','d')() => 'abcd'
  */
 function partialUsingArguments(fn, ...args) {
-  return function (...newArgs) {
+  return (...newArgs) => {
     return fn(...args, ...newArgs);
   };
 }
